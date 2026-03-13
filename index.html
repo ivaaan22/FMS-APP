@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FMS Judge PRO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="scanlines"></div>
+<div class="container setup-container">
+
+  <div class="logo-area">
+    <div class="logo-badge">FMS</div>
+    <h1>JUDGE <span class="accent">PRO</span></h1>
+    <p class="subtitle">Sistema oficial de puntuación</p>
+  </div>
+
+  <!-- MCs -->
+  <div class="setup-grid">
+    <div class="mc-setup">
+      <label>MC 1</label>
+      <input id="mc1" placeholder="Nombre del MC" autocomplete="off">
+    </div>
+    <div class="vs-divider">VS</div>
+    <div class="mc-setup">
+      <label>MC 2</label>
+      <input id="mc2" placeholder="Nombre del MC" autocomplete="off">
+    </div>
+  </div>
+
+  <!-- JURADOS -->
+  <div class="judges-row">
+    <label>Número de jurados</label>
+    <div class="judge-options">
+      <button class="judge-btn active" data-val="1">1</button>
+      <button class="judge-btn" data-val="2">2</button>
+      <button class="judge-btn" data-val="3">3</button>
+      <button class="judge-btn" data-val="4">4</button>
+      <button class="judge-btn" data-val="5">5</button>
+    </div>
+  </div>
+
+  <!-- SELECCIÓN DE MODO -->
+  <div class="mode-label">Selecciona el modo de batalla</div>
+  <div class="mode-grid">
+
+    <button class="mode-card" onclick="startBattle('battle.html')">
+      <div class="mode-icon">🏆</div>
+      <div class="mode-name">FMS OFICIAL</div>
+      <div class="mode-desc">Random Mode · Min. Ida · Min. Vuelta · Réplica · Deluxe + 4×4</div>
+    </button>
+
+    <button class="mode-card mode-card-alt" onclick="startBattle('battle-classic.html')">
+      <div class="mode-icon">🎤</div>
+      <div class="mode-name">MODO CLÁSICO</div>
+      <div class="mode-desc">Easy · Hard · Temáticas x2 · Contrapuestos · Min. Libres · 4×4 · Réplica</div>
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+let selectedJudges = 1;
+document.querySelectorAll('.judge-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.judge-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedJudges = parseInt(btn.dataset.val);
+  });
+});
+
+function startBattle(dest) {
+  const mc1val = document.getElementById('mc1').value.trim() || 'MC 1';
+  const mc2val = document.getElementById('mc2').value.trim() || 'MC 2';
+  localStorage.setItem('mc1', mc1val);
+  localStorage.setItem('mc2', mc2val);
+  localStorage.setItem('judges', selectedJudges);
+  location.href = dest;
+}
+</script>
+</body>
+</html>

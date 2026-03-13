@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FMS Judge PRO – Resultado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="scanlines"></div>
+<div class="container resultado-container">
+
+  <div class="logo-area" style="margin-bottom:10px">
+    <div class="logo-badge">FMS</div>
+    <h1>RESULTADO <span class="accent">FINAL</span></h1>
+  </div>
+
+  <div id="winnerBanner" class="winner-banner"></div>
+
+  <div id="resultTable" class="result-table-wrap"></div>
+
+  <div class="totals-row">
+    <div class="total-card" id="totalCard1"></div>
+    <div class="total-card" id="totalCard2"></div>
+  </div>
+
+  <div class="result-actions">
+    <button class="btn-main btn-secondary" id="btnRevisar">← Revisar puntuación</button>
+    <button class="btn-main" onclick="location.href='index.html'">Nueva batalla →</button>
+  </div>
+
+</div>
+
+<script>
+const mc1    = localStorage.getItem('mc1')    || 'MC 1';
+const mc2    = localStorage.getItem('mc2')    || 'MC 2';
+const rounds = JSON.parse(localStorage.getItem('battleRounds') || '[]');
+const mode   = localStorage.getItem('battleMode') || 'fms'; // 'fms' o 'classic'
+
+// Botón revisar vuelve a la batalla correcta
+document.getElementById('btnRevisar').onclick = () => {
+  location.href = mode === 'classic' ? 'battle-classic.html' : 'battle.html';
+};
+
+let total1 = 0, total2 = 0;
+
+let tableHTML = `
+  <table class="result-table">
+    <thead>
+      <tr>
+        <th>Ronda</th>
+        <th class="col-mc1">${mc1}</th>
+        <th class="col-mc2">${mc2}</th>
+        <th>Ganador</th>
+      </tr>
+    </thead>
+    <tbody>`;
+
+rounds.forEach((r) => {
+  const s1 = r.score1 || 0;
+  const s2 = r.score2 || 0;
+  total1 += s1;
+  total2 += s2;
+
+  const winner = s1 > s2 ? `<span class="win-tag w1">${mc1}</span>`
+               : s2 > s1 ? `<span class="win-tag w2">${mc2}</span>`
+               : `<span class="win-tag tie">Empate</span>`;
+
+  const rowClass = s1 > s2 ? 'row-win1' : s2 > s1 ? 'row-win2' : '';
+
+  tableHTML += `
+    <tr class="${rowClass}">
+      <td class="round-label">${r.label}</td>
+      <td class="score-cell col-mc1">${s1}</td>
+      <td class="score-cell col-mc2">${s2}</td>
+      <td>${winner}</td>
+    </tr>`;
+});
+
+tableHTML += `</tbody></table>`;
+document.getElementById('resultTable').innerHTML = tableHTML;
+
+document.getElementById('totalCard1').innerHTML = `
+  <div class="tc-name">${mc1}</div>
+  <div class="tc-score" style="color:#4fc3f7">${total1}</div>
+  <div class="tc-label">TOTAL</div>`;
+
+document.getElementById('totalCard2').innerHTML = `
+  <div class="tc-name">${mc2}</div>
+  <div class="tc-score" style="color:#ef9a9a">${total2}</div>
+  <div class="tc-label">TOTAL</div>`;
+
+const banner = document.getElementById('winnerBanner');
+if (total1 > total2) {
+  banner.innerHTML = `🏆 GANA <strong>${mc1}</strong> — ${total1} vs ${total2}`;
+  banner.classList.add('win1');
+} else if (total2 > total1) {
+  banner.innerHTML = `🏆 GANA <strong>${mc2}</strong> — ${total2} vs ${total1}`;
+  banner.classList.add('win2');
+} else {
+  banner.innerHTML = `⚖️ EMPATE — ${total1} vs ${total2}`;
+  banner.classList.add('tie');
+}
+</script>
+</body>
+</html>

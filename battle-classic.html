@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FMS Judge PRO – Clásico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="scanlines"></div>
+
+<div class="battle-header">
+  <div class="back-btn" onclick="location.href='index.html'">← Volver</div>
+  <div class="battle-title-area">
+    <span class="badge-round">EN VIVO</span>
+    <h1 id="battleTitle">MC1 vs MC2</h1>
+  </div>
+  <div class="header-scores">
+    <span id="headerScore1" class="hs hs1">0</span>
+    <span class="hs-sep">-</span>
+    <span id="headerScore2" class="hs hs2">0</span>
+  </div>
+</div>
+
+<div class="battle-body">
+  <div class="mode-pill">🎤 MODO CLÁSICO</div>
+  <div class="rounds-nav" id="roundsNav"></div>
+  <div id="roundsContent"></div>
+  <div class="finish-area">
+    <button class="btn-main btn-finish" onclick="finishBattle()">
+      <span>VER RESULTADO FINAL</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+</div>
+
+<script src="app-classic.js"></script>
+</body>
+</html>
